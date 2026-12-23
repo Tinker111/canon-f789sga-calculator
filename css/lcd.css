@@ -1,0 +1,669 @@
+/* Canon F-789SGA — Authentic Hybrid Dot-Matrix LCD Styles
+ * 96 × 31 dot-matrix aesthetic, 19-icon top status bar, 2D Maths textbook rendering,
+ * Line mode, blinking insert/overwrite cursor, menus, data grids, and contrast control.
+ */
+
+:root {
+  --lcd-bg-top: #c2ccb8;
+  --lcd-bg-bot: #b1bda6;
+  --lcd-ink: #080d07;
+  --lcd-ghost: rgba(8, 13, 7, 0.06);
+  --lcd-opacity: 0.96; /* dynamically adjusted via CONTRAST 1..15 */
+}
+
+.lcd-bezel {
+  padding: 5px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #747b81 0%, #90979d 55%, #b3b9be 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.lcd-screen {
+  position: relative;
+  height: 112px;
+  border-radius: 4px;
+  padding: 4px 7px 5px 7px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #596254;
+  background:
+    /* Subtle monochrome dot-matrix pixel grid */
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.028) 2px, rgba(0, 0, 0, 0.028) 3px),
+    repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0, 0, 0, 0.022) 2px, rgba(0, 0, 0, 0.022) 3px),
+    linear-gradient(180deg, var(--lcd-bg-top) 0%, var(--lcd-bg-bot) 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(26, 36, 22, 0.28),
+    inset 1px 0 3px rgba(26, 36, 22, 0.14);
+  color: var(--lcd-ink);
+  font-family: "Courier New", Consolas, "Lucida Console", monospace;
+}
+
+.lcd-screen.is-off .lcd-status,
+.lcd-screen.is-off .lcd-body {
+  opacity: 0 !important;
+}
+
+/* ---- Top 19-Indicator Status Bar (Manual p.2) ---- */
+.lcd-status {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1;
+  color: var(--lcd-ink);
+  opacity: var(--lcd-opacity);
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-bottom: 2px;
+}
+
+.ind {
+  opacity: 0;
+  padding: 0.5px 1px;
+  transition: opacity 0.05s linear;
+}
+
+.ind.is-on {
+  opacity: 1;
+}
+
+.ind-box.is-on {
+  background: var(--lcd-ink);
+  color: #bec9b4;
+  border-radius: 1px;
+  padding: 1px 2px;
+  font-size: 6.8px;
+}
+
+.ind-arrow {
+  font-size: 7px;
+  padding: 0;
+}
+
+.ind-spacer {
+  flex: 1;
+}
+
+/* ---- Main LCD Body ---- */
+.lcd-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  opacity: var(--lcd-opacity);
+  overflow: hidden;
+}
+
+/* Expression line (upper area) */
+.lcd-expr {
+  font-size: 19px;
+  line-height: 1.15;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  padding: 2px 0;
+  font-weight: 700;
+  color: #050a04;
+  text-shadow: 0 0 0.35px rgba(5, 10, 4, 0.55);
+  letter-spacing: -0.2px;
+}
+.lcd-expr::-webkit-scrollbar { display: none; }
+
+.lcd-expr.is-line {
+  font-size: 16.5px;
+  align-items: flex-start;
+  padding-top: 6px;
+  letter-spacing: 0;
+}
+
+.lcd-expr.is-tall {
+  font-size: 15px;
+}
+
+.lcd-expr.is-small-result {
+  font-size: 14px;
+  min-height: 28px;
+  opacity: 1;
+}
+
+/* Result line (bottom right) */
+.lcd-result {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 6px;
+  min-height: 34px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #050a04;
+  line-height: 1.05;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.lcd-result.has-frac {
+  font-size: 18px;
+}
+
+.lcd-result.is-long {
+  font-size: 18px;
+}
+
+.lcd-base-tag {
+  font-size: 11px;
+  font-weight: 800;
+  margin-right: auto;
+  align-self: center;
+  letter-spacing: 0.3px;
+}
+
+.lcd-base-blk {
+  background: var(--lcd-ink);
+  color: #bec9b4;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1px 3px;
+  border-radius: 1px;
+  margin-right: 4px;
+  align-self: center;
+}
+
+/* Blinking Cursors */
+.lcd-cursor {
+  display: inline-block;
+  width: 2.5px;
+  height: 1.05em;
+  background: var(--lcd-ink);
+  vertical-align: middle;
+  margin: 0 0.5px;
+  animation: lcdBlink 1s steps(2, start) infinite;
+}
+
+.lcd-cursor.is-overwrite {
+  width: 0.55em;
+  height: 2.5px;
+  vertical-align: bottom;
+  margin-bottom: 1px;
+}
+
+.lcd-cursor.is-lowmem {
+  width: 5px;
+  height: 0.95em;
+  border: 1.5px solid var(--lcd-ink);
+  background: transparent;
+}
+
+@keyframes lcdBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Placeholder empty slot box □ in 2D templates */
+.m-empty {
+  display: inline-block;
+  min-width: 9px;
+  min-height: 11px;
+  border: 1px dotted rgba(23, 29, 21, 0.72);
+  vertical-align: middle;
+  margin: 0 1px;
+}
+
+.m-empty.is-focused {
+  border: 1.5px solid var(--lcd-ink);
+  background: rgba(23, 29, 21, 0.14);
+}
+
+/* ---- 2D Natural Textbook (Maths Mode) Templates ---- */
+.m-seq {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.m-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin: 0 2px;
+  line-height: 1;
+}
+
+.m-frac > .m-num,
+.m-frac > .m-den {
+  font-size: 0.72em;
+  padding: 0 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 12px;
+}
+
+.m-frac > .m-num {
+  border-bottom: 1.8px solid var(--lcd-ink);
+  padding-bottom: 1px;
+}
+
+.m-frac > .m-den {
+  padding-top: 1px;
+}
+
+.m-mixed {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  vertical-align: middle;
+}
+
+.m-sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 0 1px;
+}
+
+.m-rad-index {
+  font-size: 0.55em;
+  align-self: flex-start;
+  margin-right: -3px;
+  margin-top: -1px;
+}
+
+.m-rad-sign {
+  font-size: 1.18em;
+  line-height: 0.9;
+  transform: scaleX(0.85);
+  display: inline-flex;
+  align-items: flex-end;
+  padding-bottom: 1px;
+}
+
+.m-rad-body {
+  border-top: 1.8px solid var(--lcd-ink);
+  padding: 1px 2px 0 2px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.m-pow {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.65em;
+  align-self: flex-start;
+  margin-top: -4px;
+  margin-left: 0.5px;
+  line-height: 1;
+}
+
+.m-logbase {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.m-log-sub {
+  font-size: 0.6em;
+  align-self: flex-end;
+  margin-bottom: -2px;
+  margin-right: 1px;
+}
+
+.m-abs {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 0 1px;
+}
+
+.m-abs-bar {
+  border-left: 1.8px solid var(--lcd-ink);
+  margin: 0 2px;
+}
+
+.m-abs-body {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 1px;
+}
+
+/* Definite Integral ∫_a^b (expr) dx */
+.m-integral {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 2px;
+}
+
+.m-int-sym {
+  font-size: 2.35em;
+  line-height: 0.78;
+  font-weight: 600;
+  font-family: Georgia, serif;
+  margin-right: 1px;
+}
+
+.m-int-limits {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 44px;
+  margin-right: 3px;
+  font-size: 0.62em;
+  line-height: 0.95;
+}
+
+.m-int-limits > .m-lim-hi { align-self: flex-start; }
+.m-int-limits > .m-lim-lo { align-self: flex-start; }
+
+.m-bigop {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 2px;
+}
+
+.m-bigop-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.95;
+  margin-right: 2px;
+}
+
+.m-bigop-sym { font-size: 1.35em; line-height: 0.9; }
+.m-bigop-lim { font-size: 0.56em; }
+
+.m-deriv {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 2px;
+}
+
+.m-deriv-bar {
+  display: inline-flex;
+  align-items: center;
+  border-left: 1.8px solid var(--lcd-ink);
+  padding-left: 2px;
+  margin-left: 2px;
+  font-size: 0.72em;
+}
+
+/* Result formatted symbols */
+.r-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1;
+  font-size: 0.8em;
+  margin: 0 1px;
+}
+.r-frac > .r-num { border-bottom: 1.8px solid var(--lcd-ink); padding: 0 3px 1px 3px; }
+.r-frac > .r-den { padding: 1px 3px 0 3px; }
+.r-whole { vertical-align: middle; margin-right: 2px; }
+.r-sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; }
+.r-rad-sign { font-size: 1.05em; line-height: 0.9; }
+.r-rad-body { border-top: 1.6px solid var(--lcd-ink); padding: 1px 2px 0 1px; }
+.r-pi { font-family: Georgia, serif; }
+.r-i  { font-family: Georgia, serif; font-style: italic; }
+.r-exp { font-size: 0.72em; vertical-align: middle; }
+.r-exp sup { font-size: 0.85em; vertical-align: super; }
+.r-gap { display: inline-block; width: 12px; }
+.r-angle { margin: 0 2px; font-weight: 800; }
+
+/* ---- Menu Screens (MODE, SET-UP, Apps, HYP, DRG, CLR) ---- */
+.lcd-menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 4px;
+  column-gap: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.18;
+  padding: 4px 2px;
+  align-content: start;
+}
+
+.lcd-menu.is-single-col {
+  grid-template-columns: 1fr;
+  row-gap: 6px;
+}
+
+.lcd-menu-title {
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 4px;
+  letter-spacing: 0.2px;
+}
+
+.lcd-menu-item {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lcd-menu-item.is-selected {
+  background: var(--lcd-ink);
+  color: #bec9b4;
+  padding: 0 2px;
+}
+
+/* ---- C-VALUE & CONVT Selector Screens ---- */
+.lcd-selector {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 2px 1px;
+}
+
+.lcd-sel-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.lcd-sel-num {
+  background: var(--lcd-ink);
+  color: #bec9b4;
+  padding: 0 4px;
+  font-size: 11px;
+}
+
+.lcd-sel-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 9px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  align-items: center;
+}
+
+.lcd-sel-unit {
+  padding: 0 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.lcd-sel-unit.is-cur {
+  border-bottom: 2px solid var(--lcd-ink);
+  background: rgba(23, 29, 21, 0.14);
+}
+
+.lcd-sel-foot {
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-top: 1px dotted rgba(23, 29, 21, 0.35);
+  padding-top: 2px;
+}
+
+/* ---- Contrast Adjustment Screen ---- */
+.lcd-contrast {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 3px 4px;
+}
+
+.lcd-contrast-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.lcd-contrast-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.lcd-contrast-bar {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  margin-top: 2px;
+}
+
+.lcd-contrast-seg {
+  flex: 1;
+  border: 1px solid rgba(23, 29, 21, 0.5);
+}
+
+.lcd-contrast-seg.is-filled {
+  background: var(--lcd-ink);
+}
+
+/* ---- Error Screen ---- */
+.lcd-error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: 4px 2px;
+}
+
+.lcd-error-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  margin-bottom: 8px;
+}
+
+.lcd-error-hints {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* ---- Spreadsheet Data Grids (STAT, MATX, VCTR, EQN, TABLE) ---- */
+.lcd-grid-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.lcd-grid-title {
+  font-size: 10.5px;
+  font-weight: 800;
+  border-bottom: 1px solid rgba(23, 29, 21, 0.45);
+  padding-bottom: 1px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.lcd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  line-height: 1.2;
+}
+
+.lcd-table th,
+.lcd-table td {
+  border-right: 1px solid rgba(23, 29, 21, 0.5);
+  padding: 1px 4px;
+  text-align: right;
+  white-space: nowrap;
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lcd-table th {
+  font-size: 10px;
+  border-bottom: 1px solid rgba(23, 29, 21, 0.45);
+  text-align: center;
+}
+
+.lcd-table td.row-idx {
+  text-align: center;
+  width: 18px;
+  font-size: 10px;
+}
+
+.lcd-table td.is-active {
+  background: var(--lcd-ink);
+  color: #bec9b4;
+}
+
+.lcd-grid-val {
+  font-size: 17px;
+  font-weight: 800;
+  text-align: right;
+  border-top: 1px dotted rgba(23, 29, 21, 0.4);
+  padding-top: 1px;
+  min-height: 22px;
+}
+
+/* ---- Prompt Screens (CALC, SOLVE, TABLE Start/End/Step, CLR confirm) ---- */
+.lcd-prompt {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 2px 2px;
+}
+
+.lcd-prompt-label {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.lcd-prompt-sub {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.lcd-prompt-val {
+  font-size: 22px;
+  font-weight: 800;
+  text-align: right;
+}

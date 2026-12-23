@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Canon F-789SGA Scientific Calculator</title>
+  <link rel="stylesheet" href="css/hardware.css">
+  <link rel="stylesheet" href="css/lcd.css">
+  <link rel="stylesheet" href="css/drawer.css">
+</head>
+<body>
+  <!-- Subtle floating drawer toggle pill (top-right, closed by default) -->
+  <button id="drawer-toggle" class="drawer-toggle" type="button" aria-label="Open Slide Cover Reference" title="Slide Cover Reference & Settings">
+    <span class="dt-icon" aria-hidden="true">☰</span>
+    <span class="dt-text">Reference</span>
+  </button>
+
+  <!-- Optional live keystroke trail (hidden unless toggled on in Settings) -->
+  <div id="keystroke-trail" class="keystroke-trail" hidden aria-live="polite"></div>
+
+  <!-- Centered Canon F-789SGA Hardware Unit -->
+  <main class="stage" id="stage">
+    <div class="calc-scaler" id="calc-scaler">
+      <div class="hard-cover" aria-label="Canon F-789SGA Scientific Calculator">
+        <div class="calc-body">
+          <!-- Solar panel window (4 cells) -->
+          <div class="solar-bezel" aria-hidden="true">
+            <div class="solar-panel">
+              <div class="solar-cell"></div>
+              <div class="solar-cell"></div>
+              <div class="solar-cell"></div>
+              <div class="solar-cell"></div>
+            </div>
+          </div>
+
+          <!-- Brand & Model Header -->
+          <div class="brand-row">
+            <span class="brand-canon">Canon</span>
+            <span class="brand-model">F-789SGA</span>
+          </div>
+
+          <!-- Recessed LCD Display -->
+          <div class="lcd-bezel">
+            <div class="lcd-screen" id="lcd-screen" role="region" aria-label="Calculator LCD Display">
+              <!-- Top 19-indicator Status Bar -->
+              <div class="lcd-status" id="lcd-status" aria-hidden="true">
+                <span class="ind ind-box" data-ind="S">S</span>
+                <span class="ind ind-box" data-ind="A">A</span>
+                <span class="ind" data-ind="M">M</span>
+                <span class="ind" data-ind="STO">STO</span>
+                <span class="ind" data-ind="RCL">RCL</span>
+                <span class="ind" data-ind="STAT">STAT</span>
+                <span class="ind" data-ind="CPLX">CPLX</span>
+                <span class="ind" data-ind="MATX">MATX</span>
+                <span class="ind" data-ind="VCTR">VCTR</span>
+                <span class="ind" data-ind="EQN">EQN</span>
+                <span class="ind ind-box" data-ind="D">D</span>
+                <span class="ind ind-box" data-ind="R">R</span>
+                <span class="ind ind-box" data-ind="G">G</span>
+                <span class="ind" data-ind="FIX">FIX</span>
+                <span class="ind" data-ind="SCI">SCI</span>
+                <span class="ind" data-ind="LINE">LINE</span>
+                <span class="ind-spacer"></span>
+                <span class="ind ind-arrow" data-ind="UP">▲</span>
+                <span class="ind ind-arrow" data-ind="DOWN">▼</span>
+                <span class="ind" data-ind="DISP">Disp</span>
+              </div>
+              <!-- Main LCD Dot-Matrix Content Area -->
+              <div class="lcd-body" id="lcd-body"></div>
+            </div>
+          </div>
+
+          <!-- Keypad Hydrated by js/ui/keypad.js -->
+          <div class="keypad" id="keypad"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Collapsible Slide Cover Quick Reference Drawer (closed by default) -->
+  <aside id="ref-drawer" class="ref-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <strong>F-789SGA</strong> Slide Cover Reference
+      </div>
+      <button id="drawer-close" class="drawer-close" type="button" aria-label="Close reference drawer">✕</button>
+    </div>
+
+    <div class="drawer-tabs" role="tablist">
+      <button class="drawer-tab is-active" data-tab="constants" role="tab">Constants (79)</button>
+      <button class="drawer-tab" data-tab="conversions" role="tab">Conversions (172)</button>
+      <button class="drawer-tab" data-tab="guide" role="tab">Modes &amp; Keys</button>
+      <button class="drawer-tab" data-tab="settings" role="tab">Settings</button>
+    </div>
+
+    <div class="drawer-content" id="drawer-content"></div>
+  </aside>
+
+  <!-- Ordered Classic Script Loading (Zero-build, works over file:// AND http://) -->
+  <!-- Layer 1: Math Core -->
+  <script defer src="js/math/decimal.js"></script>
+  <script defer src="js/math/exact.js"></script>
+  <script defer src="js/math/complex.js"></script>
+  <script defer src="js/math/calculus.js"></script>
+  <script defer src="js/math/number-theory.js"></script>
+
+  <!-- Layer 2: Official Canon Data Tables -->
+  <script defer src="js/data/keymap.js"></script>
+  <script defer src="js/data/constants.js"></script>
+  <script defer src="js/data/conversions.js"></script>
+
+  <!-- Layer 3: Expression Tree, Parser, Formatter -->
+  <script defer src="js/core/expr-tree.js"></script>
+  <script defer src="js/core/evaluator.js"></script>
+  <script defer src="js/core/formatter.js"></script>
+
+  <!-- Layer 4: Specialized Calculation Modes -->
+  <script defer src="js/modes/stat.js"></script>
+  <script defer src="js/modes/base-n.js"></script>
+  <script defer src="js/modes/eqn.js"></script>
+  <script defer src="js/modes/table.js"></script>
+  <script defer src="js/modes/matrix.js"></script>
+  <script defer src="js/modes/vector.js"></script>
+  <script defer src="js/modes/calc-solve.js"></script>
+
+  <!-- Layer 5: State, Persistence, Menus, Controller -->
+  <script defer src="js/core/state.js"></script>
+  <script defer src="js/core/storage.js"></script>
+  <script defer src="js/core/menus.js"></script>
+  <script defer src="js/core/controller.js"></script>
+
+  <!-- Layer 6: UI Shell & Bootstrap -->
+  <script defer src="js/ui/audio.js"></script>
+  <script defer src="js/ui/lcd-renderer.js"></script>
+  <script defer src="js/ui/keypad.js"></script>
+  <script defer src="js/ui/keyboard.js"></script>
+  <script defer src="js/ui/drawer.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

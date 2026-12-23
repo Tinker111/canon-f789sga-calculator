@@ -1,0 +1,461 @@
+/* Canon F-789SGA — Photorealistic Hardware Chassis & Keypad Styles
+ * Proportions modeled directly on Canon Canada photo (171 × 86 × 17.3 mm with cover).
+ */
+
+:root {
+  --bg-page: #11161d;
+  --cover-dark: #434a4e;
+  --cover-deep: #2f3538;
+  --body-top: #e2e5e9;
+  --body-mid: #cdd2d7;
+  --body-bot: #bcc2c8;
+  --leg-gold: #8c6428;
+  --leg-blue: #3e5b78;
+  --leg-green: #227a57;
+  --leg-cplx: #3c5472;
+  --ca-red: #bf4b46;
+  --apps-gold: #b4935a;
+  --key-ctrl: #51585c;
+  --key-sci: #9ba2a8;
+  --key-num: #dce0e3;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 22%, #1d242e 0%, #11161d 55%, #090c10 100%);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #e6edf3;
+  color-scheme: dark;
+  overflow-x: hidden;
+}
+
+.stage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 12px;
+}
+
+.calc-scaler {
+  transform-origin: center center;
+  transition: transform 0.18s ease;
+}
+
+/* Dark charcoal hard slide cover cradling lower ~65% of body */
+.hard-cover {
+  position: relative;
+  width: 344px;
+  padding: 0 7px 36px 7px;
+  border-radius: 10px 10px 26px 26px;
+  background: linear-gradient(180deg, transparent 0%, transparent 288px, var(--cover-dark) 290px, #3b4145 86%, var(--cover-deep) 100%);
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.72),
+    0 8px 22px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.hard-cover::before {
+  /* Subtle curved inner lip of slide cover along bottom */
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 10px;
+  height: 18px;
+  border-radius: 0 0 14px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.04));
+  pointer-events: none;
+}
+
+/* Silver-spray metallic faceplate */
+.calc-body {
+  position: relative;
+  width: 330px;
+  padding: 16px 14px 20px 14px;
+  border-radius: 9px 9px 18px 18px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.06) 35%, rgba(0,0,0,0.05) 100%),
+    linear-gradient(180deg, var(--body-top) 0%, var(--body-mid) 52%, var(--body-bot) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-bottom: 2px solid #8a9198;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.9),
+    inset 0 -3px 8px rgba(0,0,0,0.14),
+    inset 2px 0 6px rgba(255,255,255,0.45),
+    inset -2px 0 6px rgba(0,0,0,0.08),
+    0 5px 12px rgba(0,0,0,0.38);
+}
+
+/* Solar cell bezel */
+.solar-bezel {
+  margin: 0 auto 10px auto;
+  width: 212px;
+  padding: 3px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #9aa0a6, #d4d8dc);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.solar-panel {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  height: 36px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #c7b4ad;
+}
+
+.solar-cell {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 40%, rgba(0,0,0,0.12) 100%),
+    linear-gradient(135deg, #a98175 0%, #8f6c61 100%);
+}
+
+/* Brand & Model row */
+.brand-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 4px 5px 4px;
+}
+
+.brand-canon {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.6px;
+  color: #3f4448;
+  transform: scaleX(1.06);
+  transform-origin: left center;
+}
+
+.brand-model {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #3f4448;
+}
+
+/* ---- Keypad Layout ---- */
+.keypad {
+  margin-top: 12px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Upper section: Shift/Alpha + D-pad + MODE/ON + Apps/CONVT + Row 3 (CALC, x-1, ∫, ENG) */
+.kp-upper {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: auto auto auto;
+  column-gap: 6px;
+  row-gap: 8px;
+  align-items: end;
+  margin-bottom: 9px;
+}
+
+/* D-Pad spans middle 2 columns across rows 1..3 */
+.dpad-area {
+  grid-column: 3 / 5;
+  grid-row: 1 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 102px;
+}
+
+.dpad-ring {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+}
+
+.btn-dpad {
+  position: absolute;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  border: 1px solid #353a3d;
+  background: radial-gradient(circle at 38% 30%, #7a8186 0%, #565d61 52%, #3f4549 100%);
+  color: #d6dbdf;
+  font-size: 10px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,0.28),
+    0 2px 3px rgba(0,0,0,0.45);
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+
+.btn-dpad:active,
+.btn-dpad.is-pressed {
+  transform: translateY(1px) scale(0.96);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.55);
+}
+
+.btn-dpad[data-key="UP"]    { top: 1px;    left: 50%; transform: translateX(-50%); }
+.btn-dpad[data-key="DOWN"]  { bottom: 1px; left: 50%; transform: translateX(-50%); }
+.btn-dpad[data-key="LEFT"]  { left: 1px;   top: 50%;  transform: translateY(-50%); }
+.btn-dpad[data-key="RIGHT"] { right: 1px;  top: 50%;  transform: translateY(-50%); }
+
+.btn-dpad[data-key="UP"]:active, .btn-dpad[data-key="UP"].is-pressed       { transform: translateX(-50%) translateY(1px) scale(0.96); }
+.btn-dpad[data-key="DOWN"]:active, .btn-dpad[data-key="DOWN"].is-pressed   { transform: translateX(-50%) translateY(1px) scale(0.96); }
+.btn-dpad[data-key="LEFT"]:active, .btn-dpad[data-key="LEFT"].is-pressed   { transform: translateY(-50%) translateX(1px) scale(0.96); }
+.btn-dpad[data-key="RIGHT"]:active, .btn-dpad[data-key="RIGHT"].is-pressed { transform: translateY(-50%) translateX(-1px) scale(0.96); }
+
+/* Scientific 6-column grid (rows 4..6) */
+.kp-sci {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 6px;
+  row-gap: 9px;
+  margin-bottom: 13px;
+}
+
+/* Numeric & Operator 5-column grid (rows 7..10) */
+.kp-num {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  column-gap: 7px;
+  row-gap: 10px;
+}
+
+/* Key cell = legend strip above + button below */
+.key-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.key-legends {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-height: 12px;
+  padding: 0 1px 2px 1px;
+  font-size: 7.6px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  letter-spacing: -0.15px;
+}
+
+.leg-center {
+  justify-content: center;
+}
+
+.leg-shift { color: var(--leg-gold); }
+.leg-alpha { color: var(--leg-blue); margin-left: auto; }
+.leg-green { color: var(--leg-green); }
+.leg-cplx  { color: var(--leg-cplx); font-style: italic; font-weight: 800; font-size: 8.5px; margin-left: auto; }
+
+/* Base key button */
+.calc-btn {
+  width: 100%;
+  border: 1px solid #484f55;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 0 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 0.05s ease, box-shadow 0.05s ease;
+  touch-action: manipulation;
+}
+
+.calc-btn:focus-visible {
+  outline: 2px solid #2b6cb0;
+  outline-offset: 1px;
+}
+
+.calc-btn:active,
+.calc-btn.is-pressed {
+  transform: translateY(1.5px);
+}
+
+/* Control keys: Shift, Alpha, MODE, ON */
+.calc-btn.style-ctrl {
+  height: 22px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #6b7277 0%, #52595d 58%, #43494d 100%);
+  border-color: #363c40;
+  color: #edf0f2;
+  font-size: 9.5px;
+  letter-spacing: 0.2px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.22),
+    0 2px 3px rgba(0,0,0,0.42);
+}
+
+.calc-btn.style-ctrl:active,
+.calc-btn.style-ctrl.is-pressed {
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Signature gold-topped Apps key */
+.calc-btn.style-apps {
+  height: 22px;
+  border-radius: 4px;
+  border: 1.5px solid #4a5055;
+  background: linear-gradient(180deg, #c6a56b 0%, #ad8c54 60%, #997944 100%);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.38),
+    0 2px 3px rgba(0,0,0,0.42);
+}
+
+/* CONVT key */
+.calc-btn.style-convt {
+  height: 22px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #aeb4b9 0%, #8f969c 100%);
+  border-color: #4b5257;
+  color: #f4f6f7;
+  font-size: 8px;
+  letter-spacing: -0.1px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.35),
+    0 2px 3px rgba(0,0,0,0.35);
+}
+
+/* Scientific keys (rows 3..6) */
+.calc-btn.style-sci {
+  height: 23px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #b2b9be 0%, #969da3 55%, #848c92 100%);
+  border-color: #4d545a;
+  color: #f5f7f8;
+  font-size: 10.5px;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.38),
+    0 2px 2px rgba(0,0,0,0.34);
+}
+
+.calc-btn.style-sci:active,
+.calc-btn.style-sci.is-pressed {
+  box-shadow: inset 0 2px 3px rgba(0,0,0,0.38);
+}
+
+.calc-btn.style-sci sup { font-size: 7px; vertical-align: super; }
+.calc-btn.style-sci sub { font-size: 6.5px; vertical-align: sub; }
+.k-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 7px;
+  line-height: 0.9;
+  vertical-align: middle;
+}
+.k-frac-n {
+  border-bottom: 1.2px solid currentColor;
+  padding: 0 1px 0.5px 1px;
+}
+.k-frac-d {
+  padding: 0.5px 1px 0 1px;
+}
+.k-mixed-ico {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5px;
+  vertical-align: middle;
+}
+.k-int  { font-size: 12.5px; line-height: 1; }
+.k-box  { font-size: 8px; vertical-align: 0; }
+.k-deriv { font-size: 7px; }
+.k-tiny { font-size: 6.4px; }
+
+/* Numeric & Operator pad (rows 7..10) */
+.calc-btn.style-num,
+.calc-btn.style-op,
+.calc-btn.style-ca,
+.calc-btn.style-eq {
+  height: 30px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #edf0f2 0%, #dce0e3 58%, #cdd2d6 100%);
+  border-color: #5b6268;
+  color: #2f353b;
+  font-size: 17px;
+  font-weight: 800;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.92),
+    0 2.5px 3px rgba(0,0,0,0.28);
+}
+
+.calc-btn.style-op {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.calc-btn.style-op[data-key="DEL"],
+.calc-btn.style-op[data-key="EXP"],
+.calc-btn.style-op[data-key="ANS"] {
+  font-size: 12.5px;
+  letter-spacing: -0.2px;
+}
+
+.calc-btn.style-op[data-key="ADD"],
+.calc-btn.style-op[data-key="SUB"],
+.calc-btn.style-op[data-key="MUL"],
+.calc-btn.style-op[data-key="DIV"],
+.calc-btn.style-eq {
+  font-size: 19px;
+}
+
+.calc-btn.style-ca {
+  color: var(--ca-red);
+  font-size: 15px;
+  letter-spacing: 0.2px;
+}
+
+.calc-btn.style-num:active, .calc-btn.style-num.is-pressed,
+.calc-btn.style-op:active,  .calc-btn.style-op.is-pressed,
+.calc-btn.style-ca:active,  .calc-btn.style-ca.is-pressed,
+.calc-btn.style-eq:active,  .calc-btn.style-eq.is-pressed {
+  box-shadow: inset 0 2px 3px rgba(0,0,0,0.28);
+}
+
+/* Modifier active visual glow */
+.calc-btn.is-latched {
+  box-shadow:
+    inset 0 0 0 1.5px #e6b85c,
+    0 0 8px rgba(230, 184, 92, 0.55);
+}
+
+.calc-btn.is-alpha-latched {
+  box-shadow:
+    inset 0 0 0 1.5px #6ca2d8,
+    0 0 8px rgba(108, 162, 216, 0.55);
+}
+
+/* Mobile responsive auto-fit */
+@media (max-width: 400px) {
+  .stage { padding: 12px 4px; }
+  .calc-scaler { transform: scale(0.95); }
+}
+
+@media (max-width: 350px) {
+  .calc-scaler { transform: scale(0.86); }
+}
